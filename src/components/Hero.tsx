@@ -1,8 +1,9 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { ArrowRight, Github, Linkedin, Mail, Code2, Database, Server, Sparkles } from 'lucide-react';
+import { ArrowRight, Github, Linkedin, Mail, Code2, Database, Server, Sparkles, Download } from 'lucide-react';
 import { personalInfo } from '@/data/portfolio';
+import Image from 'next/image';
 
 export default function Hero() {
   return (
@@ -113,10 +114,12 @@ export default function Hero() {
                 <ArrowRight className="ml-2 w-4 h-4" />
               </a>
               <a
-                href="#contact"
+                href="/cv.pdf"
+                download
                 className="inline-flex items-center px-6 py-3 bg-white/10 hover:bg-white/20 border border-white/20 text-white font-medium rounded-lg transition-colors"
               >
-                Contact Me
+                <Download className="mr-2 w-4 h-4" />
+                Download CV
               </a>
             </motion.div>
 
@@ -174,11 +177,18 @@ export default function Hero() {
               
               {/* Profile Image */}
               <div className="relative w-80 h-80 md:w-96 md:h-96 rounded-full overflow-hidden bg-gradient-to-br from-blue-600 via-purple-600 to-pink-600 p-1">
-                <div className="w-full h-full rounded-full bg-slate-900 flex items-center justify-center">
-                  <div className="text-center">
-                    <span className="text-7xl md:text-9xl font-bold text-white">AP</span>
-                    <p className="mt-2 text-sm text-gray-300">Full Stack Developer</p>
-                  </div>
+                <div className="w-full h-full rounded-full bg-slate-900 flex items-center justify-center overflow-hidden">
+                  {/* Use Next.js Image component for the profile picture */}
+                  <img 
+                    src="/images/profile.jpg" 
+                    alt={personalInfo.name}
+                    className="w-full h-full object-cover"
+                    onError={(e) => {
+                      // Fallback if image doesn't exist
+                      const target = e.target as HTMLImageElement;
+                      target.style.display = 'none';
+                    }}
+                  />
                 </div>
               </div>
               

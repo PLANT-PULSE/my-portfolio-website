@@ -2,19 +2,20 @@
 
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, Sun, Moon, Github, Linkedin, Mail } from 'lucide-react';
+import { Menu, X, Sun, Moon, Github, Linkedin, Mail, Home, User, Code, Briefcase, GraduationCap, BookOpen, MessageSquare } from 'lucide-react';
 import { useTheme } from '@/context/ThemeContext';
 import { personalInfo } from '@/data/portfolio';
+import Link from 'next/link';
 
 const navItems = [
-  { name: 'Home', href: '#home' },
-  { name: 'About', href: '#about' },
-  { name: 'Skills', href: '#skills' },
-  { name: 'Projects', href: '#projects' },
-  { name: 'Experience', href: '#experience' },
-  { name: 'Education', href: '#education' },
-  { name: 'Blog', href: '#blog' },
-  { name: 'Contact', href: '#contact' },
+  { name: 'Home', href: '/', icon: <Home size={18} /> },
+  { name: 'About', href: '/about', icon: <User size={18} /> },
+  { name: 'Skills', href: '/skills', icon: <Code size={18} /> },
+  { name: 'Projects', href: '/projects', icon: <Briefcase size={18} /> },
+  { name: 'Experience', href: '/experience', icon: <Briefcase size={18} /> },
+  { name: 'Education', href: '/education', icon: <GraduationCap size={18} /> },
+  { name: 'Blog', href: '/blog', icon: <BookOpen size={18} /> },
+  { name: 'Contact', href: '/contact', icon: <MessageSquare size={18} /> },
 ];
 
 export default function Navbar() {
@@ -43,24 +44,23 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
-          <motion.a
-            href="#home"
+          <Link
+            href="/"
             className="text-xl font-bold text-white"
-            whileHover={{ scale: 1.05 }}
           >
             AP
-          </motion.a>
+          </Link>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-8">
+          {/* Desktop navigation */}
+          <div className="hidden md:flex items-center space-x-1">
             {navItems.map((item) => (
-              <a
+              <Link
                 key={item.name}
                 href={item.href}
-                className="text-gray-300 hover:text-blue-400 transition-colors text-sm font-medium"
+                className="px-3 py-2 text-gray-300 hover:text-blue-400 hover:bg-slate-800 rounded-lg transition-colors text-sm font-medium flex items-center gap-2"
               >
                 {item.name}
-              </a>
+              </Link>
             ))}
           </div>
 
@@ -115,16 +115,17 @@ export default function Navbar() {
             exit={{ opacity: 0, height: 0 }}
             className="md:hidden bg-slate-900 shadow-lg"
           >
-            <div className="px-4 py-2 space-y-2">
+            <div className="px-4 py-2 space-y-1">
               {navItems.map((item) => (
-                <a
+                <Link
                   key={item.name}
                   href={item.href}
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="block px-3 py-2 text-gray-300 hover:bg-slate-800 rounded-lg"
+                  className="flex items-center gap-3 px-3 py-3 text-gray-300 hover:bg-slate-800 rounded-lg"
                 >
+                  {item.icon}
                   {item.name}
-                </a>
+                </Link>
               ))}
               <div className="flex items-center space-x-4 pt-4 pb-2">
                 <a
